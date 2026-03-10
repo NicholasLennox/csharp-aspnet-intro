@@ -204,7 +204,7 @@ Example:
 return Problem(
     title: "Product already exists",
     detail: "...",
-    statusCode: 400
+    statusCode: StatusCodes.Status400BadRequest
 );
 ```
 
