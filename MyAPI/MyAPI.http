@@ -1,0 +1,65 @@
+# Base address for the running API.
+# This should match the port printed when running the app with `dotnet run`.
+@MyAPI_HostAddress = http://localhost:5224
+
+
+# Get all products
+# Expected result: 200 OK with the list of products
+GET {{MyAPI_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+
+# Attempt to get a product using an invalid id format
+# Expected result: 400 BadRequest (model binding should fail)
+GET {{MyAPI_HostAddress}}/api/products/OO-ODONFG-23423
+Accept: application/json
+
+###
+
+
+# Get an existing product
+# Expected result: 200 OK with the product data
+GET {{MyAPI_HostAddress}}/api/products/1
+Accept: application/json
+
+###
+
+
+# Get a product that does not exist
+# Expected result: 404 NotFound
+GET {{MyAPI_HostAddress}}/api/products/99
+Accept: application/json
+
+###
+
+
+# Create a new product
+# Expected result: 201 Created
+# The response should include a Location header pointing to the new resource
+POST {{MyAPI_HostAddress}}/api/products
+Accept: application/json
+Content-Type: application/json
+
+{
+    "id": 3,
+    "name": "Mouse",
+    "price": 500.00
+}
+
+###
+
+# Attempt to create a product with an ID that already exists
+# Expected result: 400 BadRequest (duplicate id validation)
+POST {{MyAPI_HostAddress}}/api/products
+Accept: application/json
+Content-Type: application/json
+
+{
+    "id": 1,
+    "name": "Laptop",
+    "price": 20000.00
+}
+
+###
